@@ -124,7 +124,11 @@ email goes from lookalike domains that redirect to the company's site, a few mai
      `none`; once only the company's own outreach goes out from it, raise it to `quarantine` with
      `set_dmarc`. `set_dmarc` with `dryRun: true` is the check: it answers what it would change
      (a missing or wrong MX, SPF or DMARC record included) and changes nothing; without it, it
-     puts them right.
+     puts them right. When the company needs more than the policy (`sp=` for subdomains, `fo=`,
+     its own report address), give `set_dmarc` the whole `record` as it wants it, not
+     `delete_domain_record` and `add_domain_record`: Dylan writes the DMARC record back its own way
+     and would undo a hand-made one. Dylan keeps its own report address first in `rua=`; you need
+     not name it. `record: null` with a `policy` goes back to Dylan's own record.
 8. A domain no longer wanted: `release_domain`, with the person's yes. It is not renewed: it keeps
    working until it expires and is then gone for good, with the reputation its mail built; the year
    paid is not refunded. Archive the mailboxes on it first, and move their volume elsewhere. A
