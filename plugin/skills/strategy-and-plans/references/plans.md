@@ -85,7 +85,8 @@ cap on notes will stop them after a handful.
   - `add_step` with `after` (the position it follows), the step as above, and `plan` when the
     strategy has several templates; `dryRun` first. Leads that have sent nothing past that point get
     it, needing copy.
-  - `remove_step` with the template's last step: its unsent messages are cancelled.
+  - `remove_step` with a step (never the first): its unsent messages are cancelled; one in the
+    middle moves the later steps back a place, refused once it sent anything.
   - `add_plan` with one template of a mix the strategy lacks.
 - A new shape of plan altogether is a new strategy, enrolled into (one contact, one live strategy).
 - What a step says can still change too: the strategy's brief and angles change with

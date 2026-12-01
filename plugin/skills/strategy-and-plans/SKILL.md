@@ -216,8 +216,12 @@ reaches running leads:
 - `add_step`: a step after a given position, `plan` naming the template when there are several.
   Every live lead that has sent nothing past that point gets it and needs copy (`copywriting`);
   dry run first.
-- `remove_step`: the last step of a template, never its first. Its unsent messages are cancelled
-  and a lead whose next step it was ends there: a yes first.
+- `remove_step`: a step of a template, never its first. Its unsent messages are cancelled; the
+  last step's leads end there, a step in the middle moves the later ones back a place (refused once
+  it sent anything, or while a later email continues its thread): a yes first.
+- `update_step` with `variants`: new guidance for a step's variants by name, or, on a step without
+  variants, 2 to 4 variants that split its unsent messages (copy written under an angle of a
+  variant's name goes to it; other copy written stays and is counted as `writtenBefore`).
 - `add_plan`: a template of a channel mix the strategy lacks (an `email_only` beside an
   `email_and_linkedin`, for contacts with an address and no profile). Leads enrolled from then on
   whose data picks it get it.
