@@ -84,9 +84,12 @@ Decide before spending, and write the reason in one sentence (a note or the hand
 3. **Search inside each company** with `search_people`, naming the company, about three times the
    strategy's people-per-company cap. Record each as a contacts search with the strategy and the
    company.
-4. **Keep only people who fit**: still at the company; the title matches a persona as a whole
-   phrase (the first rung that matches is their persona); no excluded title; within the cap,
-   highest rung first. People who do not fit are not saved: the search's counts keep the record.
+4. **Keep only people who fit**: still at the company; the title fits a persona — the persona's
+   title is the role itself, not a word in front of another role ("Principal Accountant",
+   "Marketing Director Assistant"), not inside what a role is over ("Assistant to the CEO"), and
+   not behind Vice, Assistant, Associate, Deputy, Regional, Junior or Former ("Vice President");
+   one role of several joined by "and" or a comma is enough (the first rung that fits is their
+   persona); no excluded title; within the cap, highest rung first. People who do not fit are not saved: the search's counts keep the record.
 5. **Save** with `save_contacts`: the LinkedIn address in its plain form
    (`https://www.linkedin.com/in/<name>`, no query, no trailing slash), first and last name, title,
    the company's domain, country and time zone where plain, and facts (time in role, the rung the
