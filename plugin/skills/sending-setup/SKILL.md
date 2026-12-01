@@ -88,7 +88,8 @@ email goes from lookalike domains that redirect to the company's site, a few mai
    `leave_microsoft_tenant` (an organisation admin) takes Dylan out again; the tenant and its
    mailboxes stay the company's.
 5. `order_mailboxes` on a domain: five unless the person wants more, each a first name, a last name and a username
-   (`jane`, `jane.doe`), tied to the sender who signs as them. Each mailbox is a seat paid monthly,
+   (`jane`, `jane.doe`: 2 to 40 characters, lowercase letters and digits, a single `.`, `_` or `-`
+   between; a single letter is refused, and with it the whole order), tied to the sender who signs as them. Each mailbox is a seat paid monthly,
    so order what the plan needs (`strategy-and-plans`, capacity), not a stock. The person approves
    the order. Dylan makes and connects them: `list_mailbox_orders` follows each order (and says
    why one failed), `list_mailboxes` shows them once connected.
