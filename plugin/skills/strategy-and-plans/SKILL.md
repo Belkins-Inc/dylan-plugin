@@ -186,8 +186,9 @@ enrolment. When a mailbox is held, paused or full, or a new one was added after 
 `repick_mailboxes` picks again for every lead that has sent nothing: dry run first, read the moves
 and why, then the same without it. `even` spreads leads onto mailboxes that would send their first
 email sooner; `limit` with `stuck` fills a new mailbox a few days at a time. `changeSender` (or
-`toSender`) moves a lead to another sender of the strategy: its copy was written as the old sender
-and needs writing again, so say so to the person first. Dylan itself moves leads off a mailbox
+`toSender`) moves a lead to another sender of the strategy: copy that names the old sender needs
+writing again (`needsCopy`), so say so to the person first; copy that names nobody and call steps
+stay as they were. Dylan itself moves leads off a mailbox
 that will never send them.
 
 **Start dates.** Changing the send days or the stagger between colleagues spreads the starts again
