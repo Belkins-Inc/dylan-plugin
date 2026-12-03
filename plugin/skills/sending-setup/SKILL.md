@@ -201,7 +201,8 @@ and pacing.
   days. One invitation per lead, so an account opens at most about 75 new leads a week.
 
 Pause a mailbox that should not send with `update_mailbox` (status `paused`); archive one that is
-done. `update_mailbox` also changes its limits and its sender.
+done. `update_mailbox` also changes its limits, its sender, and the recipients it writes to
+(`recipientEsps`: `["google"]` keeps a Microsoft mailbox to leads whose mail Google hosts).
 
 ## 5. Health of a sending domain
 
