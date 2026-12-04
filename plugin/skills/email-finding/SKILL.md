@@ -1,6 +1,6 @@
 ---
 name: email-finding
-description: Finds and verifies work email addresses for the people a strategy will write to, and their phone numbers when the person wants calls. Who needs one, holding out incomplete names, finding addresses in batches (find_emails, then collect_emails), verifying every address before it is used (verify_email, check_address), what each address status means, what to do with catch-all, unknown and bounced addresses, and finding, checking and correcting phone numbers (find_phones, check_phone). Use when contacts need addresses or numbers, or an address's status is in doubt.
+description: Finds and verifies work email addresses for the people a strategy will write to, and their phone numbers when the person wants calls. Who needs one, holding out incomplete names, finding addresses in batches (find_emails, then collect_emails), verifying every address before it is used (verify_email, check_address), what each address status means, what to do with catch-all, unknown and bounced addresses, and finding and correcting phone numbers (find_phones, set_phone). Use when contacts need addresses or numbers, or an address's status is in doubt.
 ---
 
 > In Claude Code, run every tool this skill names with the `dylan` command: `dylan call <tool> name=value`, its fields in `dylan tool <tool>`, signing in with `dylan login` (the `using-dylan` skill).
@@ -140,11 +140,7 @@ people, and quote first (`quote_data` with `find_phones`).
    `other`), where it came from, and `dnc: true` when the source says it is on a do-not-call
    registry. Each goes after the contact's numbers already there. A number is never a fact of the
    contact.
-5. **Check before anyone dials** (`check_phone`, a yes first): whether the number exists, its line
-   type and the name it is registered to. A number that does not exist is marked invalid; a
-   landline or VoIP number goes last in the dial order; `callerMatches` says whether the name is the
-   contact's. Check the numbers a call list will dial first, not every number found.
-6. **Correct** with `set_phone`: a dead number (state invalid, with why), the dial order (rank 1 is
+5. **Correct** with `set_phone`: a dead number (state invalid, with why), the dial order (rank 1 is
    dialled first), its kind.
 
 ## Before you stop
