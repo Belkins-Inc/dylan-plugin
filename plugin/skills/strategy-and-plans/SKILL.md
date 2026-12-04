@@ -253,7 +253,9 @@ contacts are free for another strategy; its history and figures stay. It cannot 
 - `update_strategy` with part of the persona list: it replaces the list and drops the rest.
 - A plan with LinkedIn steps in a project with no LinkedIn account.
 - Guidance that refers to a conditional step ("as I said on LinkedIn").
-- Skipping the dry run; reading "already in a live strategy" skips as failures.
+- Skipping the dry run; reading "already in a live strategy" skips as failures. The skip names the
+  strategy and the channels its lead runs: email and LinkedIn go side by side in one lead's plan,
+  never in two strategies.
 - Launching with the customer list still outstanding.
 - Moving leads to another sender without saying their copy is written again.
 - Archiving a strategy to change its plan: change the step (`update_step`, `add_step`) instead.
