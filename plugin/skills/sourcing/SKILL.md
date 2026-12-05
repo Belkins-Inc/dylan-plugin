@@ -51,7 +51,7 @@ Decide before spending, and write the reason in one sentence (a note or the hand
   purpose; a page you paid for and lost is read back free with `get_provider_call`. A profile read,
   a person matched, a company enriched or a web page read before, by anyone, is answered free from
   the cache (`cached: true`).
-- **One source, one query.** A different query is a different source, or the cursor means nothing.
+- **One source, one query.** A different query is a different source, or its searches mean nothing.
 - Never invent a company, a person, a domain or a title. A company row without a domain is dropped.
 
 ## A. Companies for a segment
@@ -59,7 +59,10 @@ Decide before spending, and write the reason in one sentence (a note or the hand
 1. **The source** exists with its query (`save_source`). Put the hard rules into the query where the
    search can filter on them: excluded countries, industries, sizes.
 2. **Count** with the same query; set the estimate on the source.
-3. **Search** a page at a time with `search_companies`, starting from the source's cursor.
+3. **Search** a page at a time with `search_companies`, the source in its refs and offset 0 every
+   time: each page leaves out every company the source already bought, on any day, so the next
+   page is always the companies nobody bought for it. The index's order moves from day to day, so
+   an offset saved yesterday would pay for rows twice and skip others; another offset is refused.
 4. **Record** the search (above).
 5. **Save** with `save_companies`: the domain (the company's own site), name, country as two
    letters, size, industry, the company's LinkedIn page (the people search inside a company needs
