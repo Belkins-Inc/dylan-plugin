@@ -101,7 +101,9 @@ guessed pattern (first.last@) as an address without a check that calls it delive
 ## C. After a hard bounce
 
 Dylan marks the contact `bounced`, ends its email steps (LinkedIn steps go on) and opens a task
-to replace the address. Read the bounce as a signal about the batch too: if several bounce, check
+to replace the address. A step goes to one person twice at most: when the bounced send was already
+the step's second (a retry, or a replacement's), or three addresses were already guessed, no task
+opens and email to that person is let go. Read the bounce as a signal about the batch too: if several bounce, check
 how their addresses were found before buying more the same way.
 
 1. **Find the contact**: `list_contacts` with the bounced address gives its id.
@@ -117,7 +119,8 @@ how their addresses were found before buying more the same way.
    there, so treat it as not confirmed.
 5. **Replace** with `replace_address`, after the person's yes: it sends. Only a `valid` address is
    taken. The step that bounced goes again to it a minute later, the lead's other email steps come
-   back, and Dylan closes its task.
+   back, and Dylan closes its task. A step that already went twice is not sent again: the contact
+   keeps the address, and the answer's `notResent` says so.
 6. **None confirmed** after three: let the email channel go. `close_task` as cancelled with a note
    that says so; the lead goes on by LinkedIn where its plan has LinkedIn steps.
 
