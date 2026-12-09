@@ -85,7 +85,9 @@ Say in the persona's search hints which kind it is, so the next session searches
 
 ## Judging people found
 
-When a search returns people, judge each title against the persona's description, not by keyword.
+When a search returns people, judge each title against the persona's description, not by keyword,
+and on the title their profile shows today rather than the search's (`sourcing`, "Look at each
+person yourself before they stand").
 A person who does not fit a strategy is marked rejected for it with `stand_contacts` and the reason
 ("Head of Sales Operations: not Sales leadership"), so no session looks at them again; one who fits
 but should wait (an uncertain address) is held.

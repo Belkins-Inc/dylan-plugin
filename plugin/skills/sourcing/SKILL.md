@@ -99,12 +99,61 @@ Decide before spending, and write the reason in one sentence (a note or the hand
 5. **Save** with `save_contacts`: the LinkedIn address in its plain form
    (`https://www.linkedin.com/in/<name>`, no query, no trailing slash), first and last name, title,
    the company's domain, country and time zone where plain, and facts (time in role, the rung the
-   title matched). No email yet.
-6. **Stand them** for the strategy with `stand_contacts`: candidates, with their persona.
+   title matched). No email yet. Nobody stands yet.
+6. **Look at each person yourself, then stand them** ("Look at each person yourself before they
+   stand", below). Only the people you looked at and who passed stand for the strategy with
+   `stand_contacts`: candidates, with their persona. Those who failed are marked rejected, with
+   what you saw as the reason.
 7. **Addresses** next: the `email-finding` guide. A person with a LinkedIn profile and no address
    can still go on a LinkedIn-only plan.
 8. A saved person who turns out wrong for the strategy is marked rejected with the reason, and never
    looked at again.
+
+## Look at each person yourself before they stand
+
+A search's row or a match is a claim, not a lead. The rows behind `search_people`, `look_up_people`
+and `match_person` can be months old, name a namesake, carry a title the person left, or sit at a
+company the filter let through. **By default, nobody stands as a candidate, and nobody is enrolled,
+until you have looked at them yourself**: in a session with the person and in a scheduled run
+alike. A scheduled run may not read profiles, so it stands nobody: it leaves them for a session
+and says how many wait. Only the person saying so in this session ("enrol them without checking, I have looked")
+lifts it, for that batch, and `end_session` says so. A filter, a count, a title match or Dylan's own
+check before the first step is not your look: that check comes days later, after the copy is
+written and the lead is counted as in hand.
+
+For each person you mean to stand (the batch you will enrol, not every row a page bought):
+
+1. **Read their profile as LinkedIn shows it now**: `enrich_profile` with their LinkedIn address and
+   the contact in its `refs` (1¢, free when anyone read it in the last 30 days;
+   `get_cached_person` first). Dylan's check before the first step reads the same profile. A search
+   row never stands in for it, and a `match_person` record carries no fresh profile either: read it
+   the same way. A person with no LinkedIn profile cannot be looked at this way: say so, and stand
+   them only on the person's word or on another page that shows them there today (the company's
+   own team page, read with `read_page`).
+2. **Check, on that profile**:
+   - **The employer**: a current position at this company — its LinkedIn page or its site, not a
+     name that only looks alike; no newer full-time job elsewhere in the headline.
+   - **The role**: the title today, not the search's, fits a rung of the strategy's ladder
+     (`get_strategy`, `list_personas`), at the level the persona means; read the headline and the
+     position's own words, not only the title.
+   - **The territory**: where they sit and what the title covers is inside the strategy's region
+     (`persona-design`, "Judge the role's territory").
+   - **The person**: a real profile (a name, a photo or a history, not a placeholder or a
+     recruiter's shell), and not someone the project already holds under another profile
+     (`list_contacts` by last name, `list_duplicate_contacts`).
+3. **Check the company once per company**, not per person: what it does fits the segment, from its
+   description or its site rather than the search's industry label, and its size on the profile's
+   employer or `enrich_company`, not the search's band (a size filter leaks).
+4. **Decide and record**: passed → `stand_contacts` candidate, with what you checked written on the
+   contact's facts through `save_contacts` (its LinkedIn address, and
+   `{"checked": {"value": "current at <company> as <title>", "source": "profile read", "note":
+   "<date>"}}`); failed → rejected with what the profile showed as the reason ("LinkedIn shows them
+   at Acme since 2026-03", "Project Engineer, not COO"); left the company → `mark_departed` with
+   what the profile showed.
+
+When you hand over (`end_session`, a summary, a message to the person), say how many you looked at,
+how many passed, and why the others were dropped. Never say a list is ready, fine or good to send
+without that.
 
 ## C. Keeping people straight
 
@@ -170,8 +219,9 @@ reviews, and companies come out of them. Ordering, checking and collecting, and 
 - Every search recorded; every source whose state changed described in its instructions.
 - An `insight` note for what the next session needs (a filter that did not narrow, a sub-industry
   that produced only agencies, a better title list).
-- `end_session`: companies found, qualified and disqualified per source, people added per strategy,
-  what was spent, what is left in each source, what to do next.
+- `end_session`: companies found, qualified and disqualified per source, people added per strategy
+  (how many you looked at, how many passed, why the rest were dropped), what was spent, what is left
+  in each source, what to do next.
 
 ## Common mistakes
 
@@ -182,6 +232,8 @@ reviews, and companies come out of them. Ordering, checking and collecting, and 
 - Country written as a name ("United Kingdom") where two letters (GB) are needed.
 - Qualifying from the search's industry label alone.
 - Saving former employees, or people whose title only shares a word with the persona.
+- Standing people as candidates, or telling the person the leads are fine, from search rows and a
+  title match without having read each one's profile.
 - A search not recorded, so its cursor never moves and the next session pays for the same page.
 - Paying for a company, a person or a page the cache already holds.
 - Counting reviews as companies, or a Trustpilot country as the head office.

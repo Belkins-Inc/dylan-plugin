@@ -111,6 +111,13 @@ a smaller batch, or a later goal.
 
 ### 6. Enrol
 
+Enrol only people you looked at yourself: each one's profile read as LinkedIn shows it now, with
+the employer, the role and the territory checked against it (`sourcing`, "Look at each person
+yourself before they stand"). A search row, a title match or Dylan's check before the first step
+is not that look. Candidates another session stood without a recorded check (no `checked` in their
+facts) are looked at before they go in. Only the person saying so in this session skips it, for
+that batch.
+
 1. Stand the people for the strategy (`stand_contacts`): candidates, or held or rejected with the
    reason. Rejected means nobody looks at them again.
 2. `enroll_leads` with `dryRun` first: each lead with its contact, segment and persona, up to 500 a
@@ -166,7 +173,7 @@ write it in the same session.
 
 `targetActive` is how many leads to keep in flight. Dylan only signals (a task) when fewer are
 live or the candidates run out; finding and enrolling more is a session's work. When short: enrol
-the standing candidates first, then source more (`sourcing`; a new market goes through the approval
+the standing candidates first (looked at first, section 6), then source more (`sourcing`; a new market goes through the approval
 first), then enrol and write copy.
 
 ### 9. Health
@@ -245,6 +252,8 @@ contacts are free for another strategy; its history and figures stay. It cannot 
 
 ## Common mistakes
 
+- Enrolling people straight off a search row or a match, or telling the person the leads are fine,
+  without having read each one's profile and checked where they work and what they do.
 - Buying people or addresses for a strategy on a market nobody approved, or on choices that changed
   since.
 - An email-only plan by default while the evidence says LinkedIn answers and email does not.

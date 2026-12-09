@@ -45,7 +45,7 @@ In this order, every time:
 | People inside a company, or off a segment | `search_people` | about $0.006 a person |
 | People by name, title or employer (domain, country, size, industry), first look | `look_up_people` | free |
 | One person's whole record and a candidate work address | `match_person` (by `lookupId`, profile, or name and employer) | about 1¢ when matched, nothing when not |
-| A person's current title and employer from their profile | `enrich_profile` | 1¢, free from the cache |
+| A person's current title and employer from their profile, before they stand | `enrich_profile` | 1¢, free from the cache |
 | A company's size, locations, branches, keywords and group, by domain | `enrich_company` | about 1¢ when found, free from the cache |
 | Companies by name or domain, or hiring for a role now | `look_up_companies` | about 1¢ a page of up to 100 |
 | A work address for many people | `find_emails`, then `collect_emails` | $0.065 an address found |
@@ -82,6 +82,10 @@ and size:
    - **`catchAllDomain: true`** means no check can confirm the mailbox: do not pay to verify it;
      the person goes by LinkedIn (`email-finding`).
 3. `verify_email` each candidate, then save the contact with what was checked.
+4. **A match is the record's word, not proof they are there today.** Before a matched person stands
+   for a strategy, read their profile as LinkedIn shows it now (`enrich_profile`) and check the
+   employer, the role and the territory yourself (`sourcing`, "Look at each person yourself before
+   they stand").
 
 `match_person` also answers "which LinkedIn profile is this named person": give the first and last
 name and the employer's domain or name. It is silent when it cannot tell — no answer, nothing
@@ -138,5 +142,6 @@ How a review becomes a company and a signal on a segment: `sourcing`, section E.
 - Taking a candidate address, or an address a page shows, as the contact's address without
   `verify_email`.
 - Matching a whole list before reading a few matches.
+- Taking a search row or a match as where a person works today, without reading their profile.
 - Ordering reviews without a small limit first, or ordering again while an order waits to be
   collected.
