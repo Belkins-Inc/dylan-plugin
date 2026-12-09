@@ -87,7 +87,8 @@ first enrolment the plans still change one piece at a time (section 10).
 - Invitations go **without a note** by default: a note is capped far below a bare invitation on
   LinkedIn, and a free account runs out after a handful. What a note would say goes into the first
   message after acceptance.
-- An email step after the first goes in the same thread unless it starts a new one.
+- An email step after the first answers the latest thread opened before it unless it starts a new
+  one (`newThread`, its own subject): emails 1 and 2, then 3 opening a thread, then 4 answering 3.
 - `guidance` per step is the writer's instruction: what the step is for, what to open on, what to
   ask. It may fix the question word for word. No em or en dash anywhere in it (refused): the writer
   lifts its wording into copy.
