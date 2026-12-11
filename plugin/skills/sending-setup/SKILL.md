@@ -165,7 +165,7 @@ email goes from lookalike domains that redirect to the company's site, a few mai
 These are Dylan's own numbers; `get_behaviour` has them in full under its topic on limits
 and pacing.
 
-- **Daily limit**: 40 a day unless set, at most 60. One number for everything a mailbox sends,
+- **Daily limit**: 40 a day unless set, at most 100 (above 60 it climbs at most 30% a day, and Microsoft-hosted recipients get at most 40 of it). One number for everything a mailbox sends,
   warm-up notes included. More volume means more mailboxes and domains, never a higher limit.
 - **The ladder**: a mailbox not yet warmed is paced over about 28 sending days: nothing but
   warm-up for the first days, then a trickle of one to three outreach emails a day to the end of
