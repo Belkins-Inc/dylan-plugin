@@ -171,8 +171,8 @@ and pacing.
   warm-up for the first days, then a trickle of one to three outreach emails a day to the end of
   its second week, then climbing to its full share. Plan on a new mailbox carrying a test batch in
   its first two weeks and its full share from about its fifth.
-- **Young domains**: under 60 days old, a mailbox sends at most 30 a day in all and the domain at
-  most 40 outreach emails a day across its mailboxes.
+- **Young domains**: under 60 days old, a mailbox sends at most 40 a day in all and the domain at
+  most 100 outreach emails a day across its mailboxes.
 - **Warm-up** is always on for every active mailbox, from the organisation's approval: there is no
   switch. `get_warmup`'s description says whether it is charged and at what price. Pausing a
   mailbox (`update_mailbox`) stops it. It writes ordinary notes to a network of real mailboxes,
