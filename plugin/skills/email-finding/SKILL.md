@@ -64,7 +64,9 @@ second try, for whom the match found nothing that checks out.
 7. **Save** with `save_contacts`, always including the LinkedIn address the contact already has, so
    the row updates that contact instead of making a second one: the address, its status, and the
    facts of the search ("found, verified deliverable 2026-10-07"). Save `invalid` addresses too, with
-   their status, so nobody pays for them again. Read the warnings on each saved row: the profile stayed
+   their status, so nobody pays for them again. A status of `valid` or `catch_all` is kept only
+   for an address step 6 checked: without a check on record the address is saved unchecked, with
+   a warning, and no email goes to it until `check_address` gives it a verdict. Read the warnings on each saved row: the profile stayed
    with another contact (two people on one profile), or the address is not at the company. A row
    `refused` names a contact that already has the address and is someone else by name or profile:
    the provider gave two people one address, nothing was saved, and this person's address is still
