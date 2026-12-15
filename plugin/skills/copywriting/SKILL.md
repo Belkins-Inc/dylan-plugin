@@ -64,6 +64,16 @@ queue instead (its step's guidance changed, the person wants it rethought), `cle
 for copy again, and a lead whose step falls due meanwhile is held for it, so write it again in the
 same session.
 
+## Approved copy is locked
+
+Once the person approves the strategy's copy (the samples, the first leads' messages), record it
+with `approve_copy`. From then on the steps' guidance, the copy written for its leads and its
+samples are locked: rewriting, `clear_copy`, `write_samples` and changes to a step's guidance or
+variants are refused. Copy for messages still waiting for it (new leads) is written as before, in
+the approved copy's words. When the person asks to change a few sentences, change only those
+sentences and keep every other line word for word. Rewriting locked copy needs `unlock_copy`, which
+drops the approval: call it only on the person's own yes, then have them approve again.
+
 ## Sample emails for warm-up
 
 Warm-up carries a strategy's own text once its leads' copy is written. Before any lead is enrolled,
