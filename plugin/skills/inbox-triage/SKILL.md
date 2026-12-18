@@ -93,7 +93,8 @@ many:
    `unpause_lead` lets each go on later.
 10. **Files and missing text**: `list_attachments` lists the files a lead's email carried (name,
     type, size), read from its mailbox again, then the pictures it shows in place (`inline`): a
-    reply that is only a pasted photo is read through them. A LinkedIn message stored without its text or files:
+    reply that is only a pasted photo is read through them. A LinkedIn message's files (a screenshot, a
+   document) are kept with it and listed the same way. A LinkedIn message stored without its text or files:
     `refetch_message` reads it from LinkedIn again.
 
 ## Approval: the person's
