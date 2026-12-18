@@ -165,25 +165,29 @@ email goes from lookalike domains that redirect to the company's site, a few mai
 These are Dylan's own numbers; `get_behaviour` has them in full under its topic on limits
 and pacing.
 
-- **Daily limit**: 40 a day unless set, at most 100 (above 60 it climbs at most 30% a day, and Microsoft-hosted recipients get at most 40 of it). One number for everything a mailbox sends,
-  warm-up notes included. More volume means more mailboxes and domains, never a higher limit.
-- **The ladder**: a mailbox not yet warmed is paced over about 28 sending days: nothing but
-  warm-up for the first days, then a trickle of one to three outreach emails a day to the end of
-  its second week, then climbing to its full share. Plan on a new mailbox carrying a test batch in
-  its first two weeks and its full share from about its fifth.
-- **Young domains**: under 60 days old, a mailbox sends at most 40 a day in all and the domain at
-  most 100 outreach emails a day across its mailboxes.
+- **Daily limit**: 20 a day, the most a Dylan mailbox takes. One number for everything a mailbox
+  sends, warm-up notes included: a warmed mailbox keeps 8 notes a day, so it carries 12 outreach
+  emails. More volume means more mailboxes and domains, never a higher limit.
+- **The ladder**: a mailbox not yet warmed is paced over thirty sending days, counted on every day
+  it sends warm-up, weekends included: nothing but warm-up for the first three days, then a trickle
+  of one to three outreach emails a day to the end of its second week, then about a quarter more a
+  day up to its full share. Plan on a new mailbox carrying a test batch in its first three weeks and
+  its full share from about its fifth.
+- **The receiving providers' budgets**: from one sending domain, at most 100 outreach emails a day
+  to Microsoft-hosted leads (50 from a domain under 60 days old, a mailbox 20 of them) and 300 to
+  Google-hosted ones, 700 in all.
 - **Warm-up** is always on for every active mailbox, from the organisation's approval: there is no
   switch. `get_warmup`'s description says whether it is charged and at what price. Pausing a
   mailbox (`update_mailbox`) stops it. It writes ordinary notes to a network of real mailboxes,
   which open them, answer them and pull them out of spam; where they land tells how the mailbox's
   mail is placed. `get_warmup` shows each mailbox's days, where its notes land (inbox, spam, tabs)
   and whether its outreach is held. A warmed mailbox keeps a few notes a day going as a sensor.
-- **Protection**: when a domain's warm-up notes slip into spam, its mailboxes stop climbing; when
-  they fall well below the inbox, Dylan holds that domain's outreach, opens an urgent task,
-  and lets it go again by itself once the notes are back in the inbox for three days. A held
-  mailbox's leads wait. Without warm-up nothing measures placement, so nothing can hold a domain
-  before its reputation is spent.
+- **Protection**: the warm-up notes measure every domain and say what they see; a domain whose
+  notes are slipping keeps climbing and sending. Only when everything on a side is in spam (under a
+  tenth of the notes to Google's or Microsoft's test mailboxes in the inbox) does Dylan hold that
+  domain's outreach to that side's leads, and it lets it go again by itself once three in ten of five
+  days' notes are back in the inbox. A held mailbox's leads on that side wait. Without warm-up
+  nothing measures placement, so nothing can hold a domain before its reputation is spent.
 - **Inbox tests**: whether or not warm-up is on, Dylan tests each sending mailbox about once a
   week (a warmed domain's mailboxes in turn): a few notes, the strategy's own emails where it has
   some, to test mailboxes behind Google Workspace, Microsoft 365, Microsoft 365 with Defender and
@@ -219,7 +223,7 @@ done. `update_mailbox` also changes its limits, its sender, and the recipients i
 
 - Cold email from the company's main domain.
 - Buying domains the week the volume is needed: new mailboxes send a trickle for two weeks.
-- Five mailboxes on one new domain to get volume quickly: the domain cap binds at 40 a day.
+- Many mailboxes on one new domain to get volume quickly: its Microsoft-hosted leads take 50 a day from it.
 - A daily limit raised to send more: the limit protects the mailbox; add mailboxes instead.
 - Marking a new mailbox warmed to skip the ladder.
 - A sender with no signature when copy is about to be written.
