@@ -183,10 +183,11 @@ and pacing.
   mail is placed. `get_warmup` shows each mailbox's days, where its notes land (inbox, spam, tabs)
   and whether its outreach is held. A warmed mailbox keeps a few notes a day going as a sensor.
 - **Protection**: the warm-up notes measure every domain and say what they see; a domain whose
-  notes are slipping keeps climbing and sending. Only when everything on a side is in spam (under a
-  tenth of the notes to Google's or Microsoft's test mailboxes in the inbox) does Dylan hold that
-  domain's outreach to that side's leads, and it lets it go again by itself once three in ten of five
-  days' notes are back in the inbox. A held mailbox's leads on that side wait. Without warm-up
+  notes are slipping keeps climbing and sending. Dylan holds a domain's outreach to one side's leads
+  only when its notes are lost there: at Google everything in spam (under a tenth of the notes to
+  Google's test mailboxes in the inbox), at Microsoft under three in ten, since Microsoft's test
+  mailboxes agree with its leads. It lets it go again by itself once five days of notes are back in
+  the inbox: three in ten at Google, half at Microsoft. A held mailbox's leads on that side wait. Without warm-up
   nothing measures placement, so nothing can hold a domain before its reputation is spent.
 - **Inbox tests**: whether or not warm-up is on, Dylan tests each sending mailbox about once a
   week (a warmed domain's mailboxes in turn): a few notes, the strategy's own emails where it has
