@@ -67,7 +67,8 @@ Decide before spending, and write the reason in one sentence (a note or the hand
 5. **Save** with `save_companies`: the domain (the company's own site), name, country as two
    letters, size, industry, the company's LinkedIn page (the people search inside a company needs
    it), the time zone where the head office makes it plain, and the rest as facts with their
-   source (what they do, founded, company type).
+   source (what they do, founded, company type). `countryKept` on a row of the answer says its
+   country was not saved and why (its state or its LinkedIn page says another): check it.
 6. **Judge** with `judge_companies`, every verdict with its source and search (`segment-design`,
    judging). A search's industry label is loose (a garage labelled software): judge what the
    company does, from its description or its site.
