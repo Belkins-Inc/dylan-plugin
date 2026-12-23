@@ -119,7 +119,8 @@ Triage it with a note saying why, or close the thread.
 - A meeting whose `calendarError` is set never reached the calendar: `retry_meeting` writes it
   again (an event already there is found, not doubled).
 - **After the meeting**: ask the person how it went and record it with `record_meeting_outcome`
-  (held or no_show; a held one's outcome: qualified, not_qualified, opportunity, won, lost).
+  (held or no_show, with who missed it in `noShowBy`: lead, rep for the company's own person, or
+  both; a held one's outcome: qualified, not_qualified, opportunity, won, lost).
 - Booking pauses the lead's colleagues at the same company until a week after the meeting; do not
   write to them meanwhile.
 - Where a meeting is already booked, state its day and time exactly as `list_meetings` has it.
