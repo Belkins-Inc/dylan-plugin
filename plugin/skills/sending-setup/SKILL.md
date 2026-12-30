@@ -181,7 +181,9 @@ and pacing.
   mailbox (`update_mailbox`) stops it. It writes ordinary notes to a network of real mailboxes,
   which open them, answer them and pull them out of spam; where they land tells how the mailbox's
   mail is placed. `get_warmup` shows each mailbox's days, where its notes land (inbox, spam, tabs)
-  and whether its outreach is held. A warmed mailbox keeps a few notes a day going as a sensor.
+  and whether its outreach is held; its `sides` give what a hold is judged on, Google and Microsoft
+  apart: the domain's first notes of the last five days. Read those, not the mailbox's own counts,
+  which take in notes to mailboxes it knows. A warmed mailbox keeps a few notes a day going as a sensor.
 - **Protection**: the warm-up notes measure every domain and say what they see; a domain whose
   notes are slipping keeps climbing and sending. Dylan holds a domain's outreach to one side's leads
   only when its notes are lost there: at Google everything in spam (under a tenth of the notes to
@@ -191,8 +193,8 @@ and pacing.
   nothing measures placement, so nothing can hold a domain before its reputation is spent.
 - **Inbox tests**: whether or not warm-up is on, Dylan tests each sending mailbox about once a
   week (a warmed domain's mailboxes in turn): a few notes, the strategy's own emails where it has
-  some, to test mailboxes behind Google Workspace, Microsoft 365, Microsoft 365 with Defender and
-  Proofpoint, the filters most leads sit behind. `get_inbox_tests` answers, per mailbox and per
+  some, to test mailboxes behind Microsoft 365, Microsoft 365 with Defender and Proofpoint. Google
+  is not in them: warm-up reads it every day (`get_warmup`, `sides`). `get_inbox_tests` answers, per mailbox and per
   domain, how many landed in the inbox, promotions or spam, bounced or went missing on each side,
   and the latest tests note by note; a note in spam is checked again with two more by itself.
   Tests are Dylan's to run, not asked for. Read them before raising volume and when replies dry
@@ -217,7 +219,7 @@ done. `update_mailbox` also changes its limits, its sender, and the recipients i
   bounces or 2% unsubscribes and complaints; it signals a strategy with no replies after 200 sends.
   The `results-review` guide reads these.
 - A domain whose mail is refused or listed is not fixed by sending more from it. Rest it, and move
-  volume to other domains while it recovers. `get_inbox_tests` shows when its notes are back in
+  volume to other domains while it recovers. `get_warmup`'s `sides` show when its notes are back in
   the inbox.
 
 ## Common mistakes
