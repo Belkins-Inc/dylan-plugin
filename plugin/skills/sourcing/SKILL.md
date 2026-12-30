@@ -180,7 +180,10 @@ without that.
   who matters read the company's own team page as well. When the person
   knows better (the company's team page lists them), `check_employer` with `confirm` and how they
   know lets the held leads go; `unconfirm` takes a confirmation back, and with `clearLinkedin` takes
-  off a profile that is a namesake's.
+  off a profile that is a namesake's. When the profile is under another person's name
+  (`wrongProfile`), no LinkedIn step goes to it and `confirm` alone is refused: ask the person whose
+  it is, then `samePerson` (theirs, under a short name or another surname), `linkedinUrl` (their own,
+  in its place) or `confirm` with `clearLinkedin` (it comes off, emails alone go).
 
 ## D. Facts and signals from the web
 
