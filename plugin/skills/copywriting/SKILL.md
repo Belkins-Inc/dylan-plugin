@@ -90,8 +90,8 @@ old. Nothing sends a sample to a lead, and launch still waits on every lead's ow
 - LinkedIn invitation: refused outright on a step that sends its invitation without a note (the
   default); otherwise 1 to 200 characters, or 300 from an account with Premium. LinkedIn message: 1 to 1,900 characters. Neither takes a
   subject.
-- Any channel: a placeholder left in the copy (double braces, or square brackets holding only words,
-  such as a name or company in brackets).
+- Any channel: a placeholder left in the copy: any words in curly, square or angle brackets, save the
+  ones the lead's company writes in its own name.
 - Every message needs an angle.
 
 These are the floor. The house rules are stricter: [references/house-rules.md](references/house-rules.md),

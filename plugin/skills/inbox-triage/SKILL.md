@@ -103,6 +103,9 @@ many:
 - `approve_reply` sends a draft (at its send time, or now, after a short undo window). It is the
   person's yes: show them the draft and its note first, and correct the body in the same call if
   it needs it.
+- An answer with words in brackets is refused as a gap left to fill in: write what belongs there.
+  Curly ones never go. Square or angle ones go with `asWritten: true`, only when the person says they
+  are meant for the lead.
 - After approving, tell the person what goes where: from the thread's mailbox (often not their own,
   so it shows in that mailbox's sent mail), to whom, and when.
 - `discard_reply` withdraws a draft, or an approved answer not yet sent; `unapprove_reply` takes the
