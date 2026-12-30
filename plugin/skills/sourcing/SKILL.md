@@ -175,7 +175,9 @@ without that.
   company, saved with `save_contacts` and judged there like anyone else.
 - **Whether they still work there**, before a strategy writes to someone found long ago:
   `check_employer` reads their profile now (a yes first; it costs a profile read). current goes on;
-  departed is marked for you; unconfirmed holds their leads, and its note says why. When the person
+  departed is marked for you; unconfirmed holds their leads, and its note says why. current is what
+  their profile says, not proof: whoever left and never updated it reads current too, so for someone
+  who matters read the company's own team page as well. When the person
   knows better (the company's team page lists them), `check_employer` with `confirm` and how they
   know lets the held leads go; `unconfirm` takes a confirmation back, and with `clearLinkedin` takes
   off a profile that is a namesake's.
