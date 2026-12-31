@@ -63,7 +63,8 @@ question word for word per persona; then use it word for word.
 ## Form
 
 - **Greeting** (checked): an email opens with "Hi <first name>," on its own line, the name from the
-  contact. No first name, no greeting; never "Hi there". None on LinkedIn.
+  contact. Someone addressed by title is greeted by it and their surname ("Hi Dr. Smith,"), only when
+  you know the title is theirs. No first name, no greeting; never "Hi there". None on LinkedIn.
 - **First sentence** (checked) is about them: it does not begin with "I" or "We".
 - **Length** (checked, words after the greeting): the first email at most 120, a follow-up 100, the
   last 70. A few short paragraphs, one idea; vary their length.
