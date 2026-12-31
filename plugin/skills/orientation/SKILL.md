@@ -23,7 +23,8 @@ Never assume an earlier session did or did not do something: read it.
    caught before anything is done on it.
    No project yet, or the work is for a product, market or brand none of them is for: say so, and
    with the person's name for it make one with `create_project` (its time zone too, if they gave
-   it). A project is a product, market or brand, or one per client for an agency; never one per
+   it). Where that name is not the company the leads hear from, give the company as `clientName`:
+   leads read it in a meeting's invitation, and `set_client_name` corrects it later. A project is a product, market or brand, or one per client for an agency; never one per
    campaign, segment or experiment, which live inside a project as strategies and segments. Only
    an admin of the organisation may create one; a member is refused and asks an admin. Its answer
    carries the new slug and its page in Dylan's app; give the person the link.
@@ -64,7 +65,7 @@ there is: positive answers go cold.
 | --- | --- | --- |
 | Orientation and memory | `list_projects`, `create_project`, `get_brief`, `get_setup`, `get_health`, `get_dashboard`, `get_spend`, `get_wallet`, `get_behaviour`, `list_tasks`, `open_task`, `close_task`, `add_note`, `ask_question`, `answer_question`, `list_hypotheses`, `add_hypothesis`, `update_hypothesis`, `end_session` | this one |
 | Daily autonomous sweep | `get_brief`, `get_health`, `get_dashboard`, `get_wallet`, `get_warmup`, `get_inbox_tests`, `list_tasks`, `list_drafts`, `list_inbox`, `list_meetings`, `end_session` | `autopilot` |
-| The project's set-up | `get_setup`, `skip_setup_step`, `set_time_zone`, `list_people`, `set_owner`, `set_goal` | this one |
+| The project's set-up | `get_setup`, `skip_setup_step`, `set_time_zone`, `set_client_name`, `list_people`, `set_owner`, `set_goal` | this one |
 | What the company sells | `get_brief`, `save_brief`, `add_note`, `list_exclusions`, `add_exclusion`, `remove_exclusion`, `add_dnc`, `list_dnc`, `check_dnc`, `ask_question` | `company-brief`, `segment-design` |
 | Senders and channels | `list_senders`, `add_sender`, `update_sender`, `list_sender_images`, `add_sender_image`, `remove_sender_image`, `get_sender_photo`, `set_sender_photo`, `list_shared_senders`, `add_shared_sender`, `share_sender`, `unshare_sender`, `list_mailboxes`, `connect_mailbox`, `connect_smtp_mailbox`, `update_mailbox`, `get_warmup`, `get_inbox_tests`, `get_domain_cap`, `set_domain_cap`, `list_linkedin_accounts`, `connect_linkedin`, `invite_linkedin`, `revoke_invite` | `sending-setup`, `sender-signatures` |
 | Posts on LinkedIn | `list_linkedin_pages`, `set_profile_posts`, `schedule_linkedin_posts`, `list_linkedin_posts`, `cancel_linkedin_post` | `linkedin-posts` |
